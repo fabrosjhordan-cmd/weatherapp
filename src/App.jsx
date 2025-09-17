@@ -41,14 +41,17 @@ const fetchWeatherData = async(url, name='') =>{
 
   try {
     const response = await fetch(url)
-    if(!response) throw new Error((await response.json()).message || 'City not found.')
+    if (!response.ok) {
+      const errData = await response.json();
+      throw new Error(errData.message || "City not found.");
+    }
     const data = await response.json();
     setWeather(data);
     setCity(name || data.name);
     setSuggestion([]);
   }
   catch (error){
-    setError(err.message);
+    setError(error.message);
   }
 }
 
